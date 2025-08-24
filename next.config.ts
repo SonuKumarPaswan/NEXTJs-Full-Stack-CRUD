@@ -1,7 +1,10 @@
-import type { NextConfig } from "next";
+import NextAuth,{DefaultSession} from "next-auth"
 
-const nextConfig: NextConfig = {
-  /* config options here */
-};
-
-export default nextConfig;
+declare module "next-auth" {
+  interface Session {
+    user: {
+      id: string,
+      address: string
+    } & DefaultSession["user"]; 
+  }
+}
